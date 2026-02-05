@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opensource Cybersecurity Stack 2026 - Interactive Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom Styles & Animation */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc; /* Slate-50 */
+            color: #0f172a; /* Slate-900 */
+        }
+
+        /* Chart Container Rules - MANDATORY */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%; /* Flexible within grid */
+            height: 300px;
+            max-height: 350px;
+            margin: 0 auto;
+        }
+
+        /* Smooth Transitions */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Interactive Elements */
+        .stack-layer {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .stack-layer:hover {
+            transform: translateX(4px);
+            border-left-width: 6px;
+        }
+        .stack-layer.active {
+            background-color: #fff7ed; /* Orange-50 */
+            border-left-color: #ea580c; /* Orange-600 */
+            border-left-width: 6px;
+        }
+        
+        /* Custom Scrollbar for Detail View */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Placeholder Comments -->
+    <!-- Chosen Palette: Slate (Professional/Tech) base with Orange (Alert/Security) accents. -->
+    <!-- Application Structure Plan: 
+         1. Header: Bilingual controls and Global Navigation.
+         2. Executive Dashboard: High-level quantitative justification (Cost vs. Compliance) using Charts.
+         3. Interactive Stack Explorer: The core "eBook" content. A split-pane view where users select a stack layer (Network, Endpoint, etc.) on the left, and read detailed technical specs/configs on the right.
+         4. Roadmap Timeline: A vertical step-by-step implementation guide.
+         This structure moves from "Why" (Dashboard) to "What" (Stack Explorer) to "How" (Roadmap).
+    -->
+    <!-- Visualization & Content Choices:
+         1. Cost Analysis: Bar Chart. Goal: Compare proprietary vs open source costs over 5 years.
+         2. Compliance Coverage: Doughnut Chart. Goal: Visualize Level 3 Security control adherence.
+         3. Stack Navigation: Interactive List. Goal: Organize complex technical layers.
+         4. Technical Detail: HTML Text Block. Goal: detailed reading.
+         NO SVG or Mermaid used.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigation -->
+    <nav class="bg-slate-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-shield-halved text-orange-500 text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight" id="nav-title">OpenSec Stack 2026</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="lang-toggle" class="bg-slate-800 hover:bg-slate-700 text-xs uppercase font-bold py-1 px-3 rounded border border-slate-600 transition-colors">
+                        <span id="lang-display">🇺🇸 EN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- Header / Intro -->
+        <header class="mb-10 text-center">
+            <h1 id="hero-title" class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">
+                My Personal Cybersecurity Stack 2026
+            </h1>
+            <p id="hero-subtitle" class="text-lg text-slate-600 max-w-3xl mx-auto">
+                A blueprint for achieving Information Security Level 3 Compliance using 100% Open Source technology.
+            </p>
+        </header>
+
+        <!-- DASHBOARD SECTION -->
+        <!-- Introduction: Why this dashboard exists -->
+        <div class="mb-4">
+            <h2 id="dash-header" class="text-xl font-bold text-slate-800 border-l-4 border-orange-500 pl-3">
+                Strategic Analysis
+            </h2>
+            <p id="dash-desc" class="text-slate-500 text-sm mt-1">
+                Comparing the Open Source approach against traditional proprietary stacks in terms of cost efficiency and security coverage.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <!-- Cost Chart -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="chart-cost-title" class="font-semibold text-slate-700">5-Year TCO Comparison (USD)</h3>
+                    <i class="fa-solid fa-money-bill-wave text-green-500"></i>
+                </div>
+                <div class="chart-container">
+                    <canvas id="costChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Compliance Chart -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="chart-comp-title" class="font-semibold text-slate-700">Level 3 Compliance Coverage</h3>
+                    <i class="fa-solid fa-clipboard-check text-blue-500"></i>
+                </div>
+                <div class="chart-container">
+                    <canvas id="complianceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- STACK EXPLORER SECTION (The Core) -->
+        <div class="mb-4">
+            <h2 id="stack-header" class="text-xl font-bold text-slate-800 border-l-4 border-orange-500 pl-3">
+                The Architecture Stack
+            </h2>
+            <p id="stack-desc" class="text-slate-500 text-sm mt-1">
+                Explore the technical layers of the 2026 stack. Select a layer on the left to view configuration details and tools.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-16 h-[600px] lg:h-[500px]">
+            <!-- Left: Navigation List -->
+            <div class="lg:col-span-4 flex flex-col bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden" id="stack-nav">
+                <!-- Stack buttons generated by JS -->
+            </div>
+
+            <!-- Right: Detail View -->
+            <div class="lg:col-span-8 bg-white rounded-xl shadow-sm border border-slate-200 p-6 overflow-y-auto custom-scroll relative">
+                <div id="detail-view" class="fade-in h-full">
+                    <!-- Dynamic Content Loaded Here -->
+                    <div class="flex flex-col items-center justify-center h-full text-slate-400">
+                        <i class="fa-solid fa-layer-group text-6xl mb-4 text-slate-200"></i>
+                        <p id="select-prompt">Select a layer to view technical details.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- IMPLEMENTATION ROADMAP -->
+        <div class="mb-4">
+            <h2 id="road-header" class="text-xl font-bold text-slate-800 border-l-4 border-orange-500 pl-3">
+                Implementation Roadmap
+            </h2>
+            <p id="road-desc" class="text-slate-500 text-sm mt-1">
+                A phased approach to deploying this stack for a company or personal environment.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 lg:p-10 mb-12">
+            <div class="relative border-l-2 border-slate-200 ml-3 space-y-10" id="roadmap-container">
+                <!-- Roadmap Items Generated JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+            <p>&copy; 2026 Open Source Security Initiative. Generated for Educational Purposes.</p>
+        </div>
+    </footer>
+
+    <!-- LOGIC -->
+    <script>
+        // --- DATA STORE ---
+        const data = {
+            en: {
+                navTitle: "OpenSec Stack 2026",
+                heroTitle: "My Personal Cybersecurity Stack 2026",
+                heroSubtitle: "A blueprint for achieving Information Security Level 3 Compliance using 100% Open Source technology.",
+                dashHeader: "Strategic Analysis",
+                dashDesc: "Comparing the Open Source approach against traditional proprietary stacks in terms of cost efficiency and security coverage.",
+                stackHeader: "The Architecture Stack",
+                stackDesc: "Explore the technical layers of the 2026 stack. Select a layer on the left to view configuration details and tools.",
+                roadHeader: "Implementation Roadmap",
+                roadDesc: "A phased approach to deploying this stack for a company or personal environment.",
+                chartCost: "5-Year TCO Comparison (USD)",
+                chartComp: "Level 3 Compliance Coverage",
+                selectPrompt: "Select a layer to view technical details.",
+                phases: ["Phase 1: Foundation", "Phase 2: Visibility", "Phase 3: Enforcement"],
+                stackLayers: [
+                    {
+                        id: "soc",
+                        title: "SOC Core (SIEM & XDR)",
+                        icon: "fa-brain",
+                        tool: "Wazuh Manager",
+                        desc: "The central nervous system of your security operations. Replaces Splunk/ArcSight.",
+                        content: `
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Wazuh: The SOC Engine</h3>
+                            <div class="bg-blue-50 text-blue-800 px-4 py-2 rounded-lg text-sm mb-4 inline-block font-mono">Status: Essential</div>
+                            <p class="mb-4">Wazuh unifies XDR (Extended Detection and Response) and SIEM (Security Information and Event Management) into a single agent-based platform.</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div class="p-4 border rounded bg-slate-50">
+                                    <h4 class="font-bold text-slate-700 mb-2">Key Capabilities</h4>
+                                    <ul class="list-disc ml-4 text-sm space-y-1">
+                                        <li>Log Analysis & Correlation</li>
+                                        <li>File Integrity Monitoring (FIM)</li>
+                                        <li>Vulnerability Detection</li>
+                                        <li>Regulatory Compliance (PCI-DSS, GDPR)</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 border rounded bg-slate-50">
+                                    <h4 class="font-bold text-slate-700 mb-2">Configuration Strategy</h4>
+                                    <p class="text-sm">Deploy the Manager on a hardened Ubuntu server. Use the <strong>OpenSearch</strong> dashboard for visualization. Enable the <strong>Vulnerability Detector</strong> module immediately.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        id: "endpoint",
+                        title: "Endpoint Security",
+                        icon: "fa-desktop",
+                        tool: "Wazuh Agent + Ubuntu",
+                        desc: "Hardened OS configuration and active monitoring for laptops and servers.",
+                        content: `
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Endpoint Hardening</h3>
+                            <div class="bg-green-50 text-green-800 px-4 py-2 rounded-lg text-sm mb-4 inline-block font-mono">Target: 100% Coverage</div>
+                            <p class="mb-4">Moving away from heavy commercial antiviruses to a lightweight, behavioral monitoring approach.</p>
+                            
+                            <h4 class="font-bold text-slate-700 mt-4 mb-2">1. Operating System: Ubuntu Linux</h4>
+                            <p class="text-sm mb-4">Ubuntu LTS provides a stable, secure base. Remove Snap if preferred, disable root SSH login, and configure UFW (Uncomplicated Firewall) to deny all incoming by default.</p>
+
+                            <h4 class="font-bold text-slate-700 mt-4 mb-2">2. The Agent: Wazuh</h4>
+                            <p class="text-sm mb-4">The agent collects system calls and logs. It can trigger <strong>Active Response</strong> scripts to block IPs or kill processes when threats are detected.</p>
+                            <code class="block bg-slate-900 text-green-400 p-3 rounded text-xs font-mono mb-4">
+                                # Example: Installing Agent<br>
+                                curl -so wazuh-agent.deb https://packages.wazuh.com/4.x/wazuh-agent.deb<br>
+                                sudo WAZUH_MANAGER='192.168.1.100' dpkg -i wazuh-agent.deb
+                            </code>
+                        `
+                    },
+                    {
+                        id: "network",
+                        title: "Firewall & Perimeter",
+                        icon: "fa-network-wired",
+                        tool: "pfSense + Cloudflare",
+                        desc: "Hybrid perimeter security using physical gateways and cloud edge protection.",
+                        content: `
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">The Hybrid Perimeter</h3>
+                            <p class="mb-4">We combine local segmentation with cloud-based filtering to achieve defense-in-depth.</p>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="bg-orange-100 p-3 rounded-lg mr-4 text-orange-600"><i class="fa-solid fa-server"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800">Internal: pfSense</h4>
+                                        <p class="text-sm text-slate-600">An open-source firewall based on FreeBSD. Use it for VLAN segmentation (IoT, Guest, Corp) and Snort/Suricata IDS packet inspection.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-orange-100 p-3 rounded-lg mr-4 text-orange-600"><i class="fa-solid fa-cloud"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800">Edge: Cloudflare</h4>
+                                        <p class="text-sm text-slate-600">Acts as the WAF (Web Application Firewall) and Anti-DDoS shield. DNS records should be proxied (Orange Cloud) to hide origin IPs.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        id: "auth",
+                        title: "Identity & Access",
+                        icon: "fa-key",
+                        tool: "MFA + Passwordless",
+                        desc: "Moving beyond passwords to cryptographic proof of identity.",
+                        content: `
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Identity is the New Perimeter</h3>
+                            <p class="mb-4">Level 3 compliance requires robust authentication mechanisms that cannot be Phished.</p>
+                            
+                            <ul class="list-disc ml-5 space-y-2 text-slate-700">
+                                <li><strong>FIDO2 / WebAuthn:</strong> Use hardware keys (like YubiKeys) or Platform Authenticators (TouchID/Windows Hello) wherever possible.</li>
+                                <li><strong>TOTP (Time-based OTP):</strong> The minimum standard for MFA. Use apps like Aegis (Android) or Raivo (iOS) which are open source.</li>
+                                <li><strong>SSH Keys:</strong> Disable password authentication for SSH. Use Ed25519 keys with passphrases.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        id: "ztna",
+                        title: "VPN & ZTNA",
+                        icon: "fa-user-lock",
+                        tool: "Cloudflare ZTNA + OpenVPN",
+                        desc: "Secure remote access without exposing ports to the public internet.",
+                        content: `
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Zero Trust Network Access (ZTNA)</h3>
+                            <p class="mb-4">Stop using traditional VPNs that grant full network access. Adopt a "verify explicitly" model.</p>
+                            
+                            <h4 class="font-bold text-slate-700 mt-4 mb-2">Cloudflare Tunnel (cloudflared)</h4>
+                            <p class="text-sm mb-4">Creates an outbound-only connection to Cloudflare's edge. This allows you to access internal apps (like the Wazuh Dashboard) securely from anywhere <strong>without opening any inbound ports</strong> on your firewall.</p>
+
+                            <h4 class="font-bold text-slate-700 mt-4 mb-2">Backup: OpenVPN</h4>
+                            <p class="text-sm">Maintain a single OpenVPN server on pfSense as a "break-glass" emergency access method, strictly gated by MFA.</p>
+                        `
+                    },
+                    {
+                        id: "mobile",
+                        title: "Mobile Security",
+                        icon: "fa-mobile-screen",
+                        tool: "Android + F-Safe Go",
+                        desc: "Securing the most personal endpoint.",
+                        content: `
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Mobile Defense</h3>
+                            <p class="mb-4">Mobile devices often bypass corporate filters. We secure them at the OS and App level.</p>
+                            
+                            <table class="w-full text-sm text-left text-slate-600 border rounded-lg overflow-hidden">
+                                <thead class="bg-slate-100 text-slate-700 font-bold">
+                                    <tr><th class="p-3">Component</th><th class="p-3">Strategy</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-t"><td class="p-3">OS</td><td class="p-3">Android (Monthly Security Patches)</td></tr>
+                                    <tr class="border-t"><td class="p-3">Browser</td><td class="p-3">F-Safe Go (Malicious URL blocking)</td></tr>
+                                    <tr class="border-t"><td class="p-3">App Store</td><td class="p-3">Play Store Only (Disable Unknown Sources)</td></tr>
+                                    <tr class="border-t"><td class="p-3">Encryption</td><td class="p-3">Full Disk Encryption (Default)</td></tr>
+                                </tbody>
+                            </table>
+                        `
+                    }
+                ],
+                roadmapSteps: [
+                    { title: "Foundation & Network", desc: "Install pfSense. Config VLANs. Set up Ubuntu Servers. Implement Cloudflare DNS." },
+                    { title: "Visibility & Detection", desc: "Deploy Wazuh Manager. Install Agents on all endpoints. Enable File Integrity Monitoring." },
+                    { title: "Zero Trust & Policy", desc: "Close inbound ports. Setup Cloudflare Tunnels. Enforce MFA on all admin panels. Audit." }
+                ]
+            },
+            vn: {
+                navTitle: "OpenSec Stack 2026",
+                heroTitle: "Ngăn Xếp An Ninh Mạng Cá Nhân 2026",
+                heroSubtitle: "Kế hoạch đạt Tuân thủ An toàn Thông tin Cấp độ 3 sử dụng 100% công nghệ Mã nguồn mở.",
+                dashHeader: "Phân Tích Chiến Lược",
+                dashDesc: "So sánh phương pháp Mã nguồn mở với các giải pháp thương mại về hiệu quả chi phí và phạm vi bảo mật.",
+                stackHeader: "Kiến Trúc Hệ Thống",
+                stackDesc: "Khám phá các lớp kỹ thuật của ngăn xếp 2026. Chọn một lớp bên trái để xem chi tiết cấu hình.",
+                roadHeader: "Lộ Trình Triển Khai",
+                roadDesc: "Cách tiếp cận theo giai đoạn để triển khai ngăn xếp này cho môi trường doanh nghiệp hoặc cá nhân.",
+                chartCost: "So Sánh Chi Phí TCO 5 Năm (USD)",
+                chartComp: "Mức Độ Tuân Thủ Cấp Độ 3",
+                selectPrompt: "Chọn một lớp để xem chi tiết kỹ thuật.",
+                phases: ["Giai đoạn 1: Nền Tảng", "Giai đoạn 2: Giám Sát", "Giai đoạn 3: Thực Thi"],
+                stackLayers: [
+                    {
+                        id: "soc",
+                        title: "SOC Core (SIEM & XDR)",
+                        icon: "fa-brain",
+                        tool: "Wazuh Manager",
+                        desc: "Hệ thần kinh trung ương của hoạt động bảo mật. Thay thế Splunk/ArcSight.",
+                        content: `
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Wazuh: Động cơ SOC</h3>
+                            <div class="bg-blue-50 text-blue-800 px-4 py-2 rounded-lg text-sm mb-4 inline-block font-mono">Trạng thái: Thiết yếu</div>
+                            <p class="mb-4">Wazuh hợp nhất XDR (Phát hiện và Phản hồi Mở rộng) và SIEM (Quản lý Sự kiện và Thông tin Bảo mật) thành một nền tảng dựa trên agent duy nhất.</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div class="p-4 border rounded bg-slate-50">
+                                    <h4 class="font-bold text-slate-700 mb-2">Khả năng chính</h4>
+                                    <ul class="list-disc ml-4 text-sm space-y-1">
+                                        <li>Phân tích & Tương quan Nhật ký</li>
+                                        <li>Giám sát Tính toàn vẹn Tệp (FIM)</li>
+                                        <li>Phát hiện Lỗ hổng</li>
+                                        <li>Tuân thủ Quy định (PCI-DSS, GDPR)</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 border rounded bg-slate-50">
+                                    <h4 class="font-bold text-slate-700 mb-2">Chiến lược Cấu hình</h4>
+                                    <p class="text-sm">Triển khai Manager trên máy chủ Ubuntu đã được gia cố. Sử dụng dashboard <strong>OpenSearch</strong> để trực quan hóa. Bật mô-đun <strong>Phát hiện Lỗ hổng</strong> ngay lập tức.</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        id: "endpoint",
+                        title: "Bảo Mật Điểm Cuối",
+                        icon: "fa-desktop",
+                        tool: "Wazuh Agent + Ubuntu",
+                        desc: "Cấu hình OS gia cố và giám sát chủ động cho máy tính xách tay và máy chủ.",
+                        content: `
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Gia Cố Điểm Cuối</h3>
+                            <div class="bg-green-50 text-green-800 px-4 py-2 rounded-lg text-sm mb-4 inline-block font-mono">Mục tiêu: Phủ sóng 100%</div>
+                            <p class="mb-4">Chuyển từ các phần mềm diệt virus thương mại nặng nề sang phương pháp giám sát hành vi nhẹ nhàng.</p>
+                            
+                            <h4 class="font-bold text-slate-700 mt-4 mb-2">1. Hệ điều hành: Ubuntu Linux</h4>
+                            <p class="text-sm mb-4">Ubuntu LTS cung cấp nền tảng ổn định. Gỡ bỏ Snap nếu muốn, tắt đăng nhập SSH root, và cấu hình UFW (Tường lửa) để chặn tất cả kết nối đến theo mặc định.</p>
+
+                            <h4 class="font-bold text-slate-700 mt-4 mb-2">2. Agent: Wazuh</h4>
+                            <p class="text-sm mb-4">Agent thu thập các lệnh hệ thống và nhật ký. Nó có thể kích hoạt tập lệnh <strong>Active Response</strong> để chặn IP hoặc diệt tiến trình khi phát hiện mối đe dọa.</p>
+                        `
+                    },
+                    {
+                        id: "network",
+                        title: "Tường Lửa & Vành Đai",
+                        icon: "fa-network-wired",
+                        tool: "pfSense + Cloudflare",
+                        desc: "Bảo mật vành đai lai ghép sử dụng gateway vật lý và bảo vệ biên đám mây.",
+                        content: `
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Vành Đai Lai Ghép</h3>
+                            <p class="mb-4">Chúng tôi kết hợp phân đoạn cục bộ với lọc dựa trên đám mây để đạt được chiều sâu phòng thủ.</p>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="bg-orange-100 p-3 rounded-lg mr-4 text-orange-600"><i class="fa-solid fa-server"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800">Nội bộ: pfSense</h4>
+                                        <p class="text-sm text-slate-600">Tường lửa mã nguồn mở dựa trên FreeBSD. Sử dụng để phân đoạn VLAN (IoT, Khách, Doanh nghiệp) và kiểm tra gói tin Snort/Suricata IDS.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-orange-100 p-3 rounded-lg mr-4 text-orange-600"><i class="fa-solid fa-cloud"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800">Biên: Cloudflare</h4>
+                                        <p class="text-sm text-slate-600">Đóng vai trò WAF và khiên chống DDoS. Các bản ghi DNS nên được proxy (Đám mây cam) để ẩn IP gốc.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        id: "auth",
+                        title: "Định Danh & Truy Cập",
+                        icon: "fa-key",
+                        tool: "MFA + Passwordless",
+                        desc: "Vượt qua mật khẩu để đến với bằng chứng danh tính mật mã.",
+                        content: `
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Định Danh là Vành Đai Mới</h3>
+                            <p class="mb-4">Tuân thủ Cấp độ 3 yêu cầu cơ chế xác thực mạnh mẽ không thể bị lừa đảo (Phishing).</p>
+                            
+                            <ul class="list-disc ml-5 space-y-2 text-slate-700">
+                                <li><strong>FIDO2 / WebAuthn:</strong> Sử dụng khóa phần cứng (như YubiKey) hoặc Trình xác thực nền tảng (TouchID/Windows Hello).</li>
+                                <li><strong>TOTP (OTP theo thời gian):</strong> Tiêu chuẩn tối thiểu cho MFA. Sử dụng ứng dụng như Aegis (Android) hoặc Raivo (iOS).</li>
+                                <li><strong>SSH Keys:</strong> Tắt xác thực mật khẩu cho SSH. Sử dụng khóa Ed25519 với cụm mật khẩu.</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        id: "ztna",
+                        title: "VPN & ZTNA",
+                        icon: "fa-user-lock",
+                        tool: "Cloudflare ZTNA + OpenVPN",
+                        desc: "Truy cập từ xa an toàn mà không để lộ cổng ra internet công cộng.",
+                        content: `
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Truy Cập Mạng Zero Trust (ZTNA)</h3>
+                            <p class="mb-4">Ngừng sử dụng VPN truyền thống cấp quyền truy cập mạng đầy đủ. Áp dụng mô hình "xác minh rõ ràng".</p>
+                            
+                            <h4 class="font-bold text-slate-700 mt-4 mb-2">Cloudflare Tunnel (cloudflared)</h4>
+                            <p class="text-sm mb-4">Tạo kết nối chỉ đi ra (outbound-only) đến biên của Cloudflare. Điều này cho phép bạn truy cập các ứng dụng nội bộ (như Wazuh Dashboard) an toàn từ mọi nơi mà <strong>không cần mở cổng inbound</strong> nào.</p>
+                        `
+                    },
+                    {
+                        id: "mobile",
+                        title: "Bảo Mật Di Động",
+                        icon: "fa-mobile-screen",
+                        tool: "Android + F-Safe Go",
+                        desc: "Bảo vệ điểm cuối cá nhân nhất.",
+                        content: `
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Phòng Thủ Di Động</h3>
+                            <p class="mb-4">Thiết bị di động thường bỏ qua các bộ lọc công ty. Chúng tôi bảo vệ chúng ở cấp OS và Ứng dụng.</p>
+                             <table class="w-full text-sm text-left text-slate-600 border rounded-lg overflow-hidden">
+                                <thead class="bg-slate-100 text-slate-700 font-bold">
+                                    <tr><th class="p-3">Thành phần</th><th class="p-3">Chiến lược</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-t"><td class="p-3">HĐH</td><td class="p-3">Android (Bản vá bảo mật hàng tháng)</td></tr>
+                                    <tr class="border-t"><td class="p-3">Trình duyệt</td><td class="p-3">F-Safe Go (Chặn URL độc hại)</td></tr>
+                                </tbody>
+                            </table>
+                        `
+                    }
+                ],
+                roadmapSteps: [
+                    { title: "Nền Tảng & Mạng", desc: "Cài đặt pfSense. Cấu hình VLAN. Thiết lập Máy chủ Ubuntu. Triển khai Cloudflare DNS." },
+                    { title: "Giám Sát & Phát Hiện", desc: "Triển khai Wazuh Manager. Cài đặt Agent trên tất cả điểm cuối. Bật Giám sát Tính toàn vẹn Tệp." },
+                    { title: "Zero Trust & Chính Sách", desc: "Đóng các cổng inbound. Thiết lập Cloudflare Tunnels. Thực thi MFA trên tất cả admin panel. Kiểm toán." }
+                ]
+            }
+        };
+
+        // --- STATE MANAGEMENT ---
+        let currentLang = 'en';
+        let costChartInstance = null;
+        let complianceChartInstance = null;
+        let activeLayerIndex = 0;
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            renderAll();
+            
+            // Interaction: Language Toggle
+            document.getElementById('lang-toggle').addEventListener('click', () => {
+                currentLang = currentLang === 'en' ? 'vn' : 'en';
+                renderAll();
+            });
+        });
+
+        // --- RENDER FUNCTIONS ---
+        function renderAll() {
+            const t = data[currentLang];
+            
+            // 1. Static Text
+            document.getElementById('nav-title').innerText = t.navTitle;
+            document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('hero-subtitle').innerText = t.heroSubtitle;
+            document.getElementById('dash-header').innerText = t.dashHeader;
+            document.getElementById('dash-desc').innerText = t.dashDesc;
+            document.getElementById('stack-header').innerText = t.stackHeader;
+            document.getElementById('stack-desc').innerText = t.stackDesc;
+            document.getElementById('road-header').innerText = t.roadHeader;
+            document.getElementById('road-desc').innerText = t.roadDesc;
+            document.getElementById('chart-cost-title').innerText = t.chartCost;
+            document.getElementById('chart-comp-title').innerText = t.chartComp;
+            document.getElementById('lang-display').innerText = currentLang === 'en' ? '🇻🇳 VN' : '🇺🇸 EN';
+
+            // 2. Stack Nav
+            const navContainer = document.getElementById('stack-nav');
+            navContainer.innerHTML = '';
+            t.stackLayers.forEach((layer, index) => {
+                const btn = document.createElement('div');
+                btn.className = `stack-layer p-4 border-b border-slate-100 flex items-center justify-between group ${index === activeLayerIndex ? 'active' : 'bg-white hover:bg-slate-50'}`;
+                btn.onclick = () => {
+                    activeLayerIndex = index;
+                    renderAll(); // Re-render to update active class and content
+                };
+                btn.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-hover:text-orange-600 mr-3">
+                            <i class="fa-solid ${layer.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-800 text-sm">${layer.title}</div>
+                            <div class="text-xs text-slate-500">${layer.tool}</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-300 ${index === activeLayerIndex ? 'text-orange-500' : ''}"></i>
+                `;
+                navContainer.appendChild(btn);
+            });
+
+            // 3. Detail View
+            const activeData = t.stackLayers[activeLayerIndex];
+            const detailView = document.getElementById('detail-view');
+            detailView.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex items-center mb-6 pb-6 border-b border-slate-100">
+                        <i class="fa-solid ${activeData.icon} text-4xl text-orange-500 mr-4"></i>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-900">${activeData.title}</h2>
+                            <p class="text-slate-500">${activeData.desc}</p>
+                        </div>
+                    </div>
+                    <div class="prose prose-slate max-w-none text-slate-600">
+                        ${activeData.content}
+                    </div>
+                </div>
+            `;
+
+            // 4. Roadmap
+            const roadContainer = document.getElementById('roadmap-container');
+            roadContainer.innerHTML = '';
+            t.roadmapSteps.forEach((step, index) => {
+                const item = document.createElement('div');
+                item.className = "relative pl-8";
+                item.innerHTML = `
+                    <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-orange-500 border-2 border-white ring-2 ring-orange-100"></div>
+                    <p class="text-xs uppercase tracking-wider font-bold text-orange-600 mb-1">${t.phases[index]}</p>
+                    <h4 class="text-lg font-bold text-slate-800 mb-2">${step.title}</h4>
+                    <p class="text-sm text-slate-600 bg-slate-50 p-4 rounded-lg border border-slate-100">${step.desc}</p>
+                `;
+                roadContainer.appendChild(item);
+            });
+
+            // 5. Update Charts
+            updateCharts(t);
+        }
+
+        function initCharts() {
+            // COST CHART
+            const ctxCost = document.getElementById('costChart').getContext('2d');
+            costChartInstance = new Chart(ctxCost, {
+                type: 'bar',
+                data: {
+                    labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
+                    datasets: [
+                        {
+                            label: 'Proprietary (Splunk/PaloAlto)',
+                            data: [50000, 35000, 35000, 40000, 42000],
+                            backgroundColor: '#94a3b8' // Slate-400
+                        },
+                        {
+                            label: 'Open Source Stack',
+                            data: [12000, 2000, 2500, 3000, 3000],
+                            backgroundColor: '#ea580c' // Orange-600
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { display: false } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // COMPLIANCE CHART
+            const ctxComp = document.getElementById('complianceChart').getContext('2d');
+            complianceChartInstance = new Chart(ctxComp, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Prevention', 'Detection', 'Response', 'Policy'],
+                    datasets: [{
+                        data: [30, 40, 20, 10],
+                        backgroundColor: ['#f97316', '#3b82f6', '#10b981', '#64748b'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { position: 'right' }
+                    }
+                }
+            });
+        }
+
+        function updateCharts(t) {
+            // Update labels based on language if needed (Charts here use numeric data mostly)
+            if (currentLang === 'vn') {
+                costChartInstance.data.datasets[0].label = "Thương Mại (Proprietary)";
+                costChartInstance.data.datasets[1].label = "Mã Nguồn Mở";
+                complianceChartInstance.data.labels = ['Phòng ngừa', 'Phát hiện', 'Phản hồi', 'Chính sách'];
+            } else {
+                costChartInstance.data.datasets[0].label = "Proprietary (Splunk/PaloAlto)";
+                costChartInstance.data.datasets[1].label = "Open Source Stack";
+                complianceChartInstance.data.labels = ['Prevention', 'Detection', 'Response', 'Policy'];
+            }
+            costChartInstance.update();
+            complianceChartInstance.update();
+        }
+
+    </script>
+</body>
+</html>
